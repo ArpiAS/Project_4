@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ani's 30th Birthday</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400;700;900&family=Mrs+Saint+Delafield&family=Dancing+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <section class="first-invitation">
+            <div class="dark-card">
+                <div class="dark-content">
+                    <div class="heart-line">
+                        <svg class="heart-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730.29 762.56">
+                            <path class="heart-path" d="M385.28 693.95c-7.69,-17 -534,-1015.82 -146.42,-578.3 128.94,145.55 -37.46,14.47 270.83,-62.88 260.55,-65.38 303.4,263.78 18.85,354.52 -195.7,62.41 -436.76,141.52 -528.54,355.27" />
+                        </svg>
+                    </div>
+                    <h1 class="welcome-label reveal-left">WELCOME</h1>
+                    <p class="to-label reveal-right">TO</p>
+                    <div class="name-box">
+                        <span class="bg-30 reveal-down-30">30</span>
+                        <span class="script-ani reveal-up">Ani's</span>
+                    </div>
+                    <h2 class="birthday-label reveal-up">BIRTHDAY<br>PARTY</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="second-invitation">
+            <div class="light-card reveal-up">
+                <div class="corner-line top-left"></div>
+                <div class="corner-line bottom-right"></div>
+
+                <div class="light-header">
+                    <span class="num-30 reveal-zoom">30</span>
+                    <span class="text-thirty reveal-right">Thirty</span>
+                </div>
+                <div class="light-body">
+                    <p class="join-us reveal-up">Please join us <br> to celebrate</p>
+                    <h1 class="my-bday reveal-up">MY BIRTHDAY</h1>
+                    <p class="date-box reveal-up">FEBRUARY | Friday 14 | 2025</p>
+                    <div class="dear-friend reveal-up">
+                        Dear <span class="script-friend">friend</span>
+                    </div>
+                    <p class="thanks-msg reveal-up">Thank you <br> for being in my life</p>
+                    
+                    <a href="https://wa.me/374XXXXXXXX" target="_blank" class="rsvp-btn reveal-up">Confirm Presence</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // ԲԱՐԵԼԱՎՎԱԾ IntersectionObserver՝ շուտ ակտիվանալու համար
+        const observerOptions = {
+            root: null, // use the viewport
+            rootMargin: '0px 0px -50px 0px', // Ակտիվանալ 50px շուտ
+            threshold: 0 // Ակտիվանալ հենց որևէ մաս երևա
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                } else {
+                    entry.target.classList.remove('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll("[class*='reveal-']").forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
